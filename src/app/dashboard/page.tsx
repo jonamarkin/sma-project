@@ -22,8 +22,16 @@ import {
 } from "@/components/ui/chart";
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 import { Button } from "@/components/ui/button";
-import { DollarSign, Music, ShoppingCart, Users, Upload } from "lucide-react";
+import {
+  DollarSign,
+  Music,
+  ShoppingCart,
+  Users,
+  Upload,
+  Banknote,
+} from "lucide-react";
 import Link from "next/link";
+import { WithdrawalDialog } from "@/components/withdrawal-dialog";
 
 const chartData = [
   { month: "January", sales: 186 },
@@ -60,6 +68,7 @@ const recentSales = [
 ];
 
 export default function DashboardPage() {
+  const availablePayout = 1250.0;
   return (
     <div className="container mx-auto px-4 py-12 sm:py-16">
       <div className="flex flex-col items-start justify-between gap-4 border-b pb-6 md:flex-row md:items-center">
@@ -73,7 +82,7 @@ export default function DashboardPage() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" asChild>
-            <Link href="/sheet-music">
+            <Link href="/dashboard/music">
               <Music className="mr-2 h-4 w-4" /> My Music
             </Link>
           </Button>
@@ -100,6 +109,20 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Available for Payout
+            </CardTitle>
+            <Banknote className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              ${availablePayout.toFixed(2)}
+            </div>
+            <WithdrawalDialog availableBalance={availablePayout} />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pieces Sold</CardTitle>
             <ShoppingCart className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -107,18 +130,6 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">+235</div>
             <p className="text-xs text-muted-foreground">
               +18.1% from last month
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">New Followers</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+128</div>
-            <p className="text-xs text-muted-foreground">
-              +12.2% from last month
             </p>
           </CardContent>
         </Card>
